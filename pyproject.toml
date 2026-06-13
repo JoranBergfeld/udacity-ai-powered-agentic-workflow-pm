@@ -1,0 +1,35 @@
+[project]
+name = "udacity-agentic-workflow-pm"
+version = "0.1.0"
+description = "AI-Powered Agentic Workflow for Project Management (Udacity project) with evaluation harness and SkillOpt prompt optimization."
+readme = "README.md"
+requires-python = ">=3.11"
+
+# Core dependencies — these mirror the grader-facing requirements.txt.
+# numpy is listed explicitly because base_agents.py uses it directly for cosine
+# similarity (it would otherwise only be present transitively via pandas).
+dependencies = [
+    "pandas==2.2.3",
+    "openai==1.78.1",
+    "python-dotenv==1.1.0",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+# Evaluation harness (Phase C) and SkillOpt (Phase D). Deliberately kept OUT of
+# the core deps / requirements.txt so the graded Vocareum environment stays minimal.
+eval = [
+    "deepeval>=1.0",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+dev = [
+    "ruff>=0.6",
+]
+
+[tool.uv]
+default-groups = ["eval", "dev"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
